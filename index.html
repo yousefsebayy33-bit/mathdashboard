@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ENG Fares Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0b1e3f;
+      min-height: 100vh;
+      color: white;
+    }
+    /* Sidebar active item */
+    .sidebar-item.active {
+      background-color: #2563eb;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+    /* Hover effect on grade cards */
+    .grade-card {
+      transition: all 0.3s ease;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+    .grade-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+    /* Sidebar transition */
+    #sidebar {
+      transition: transform 0.3s ease-in-out;
+    }
+    #sidebar.closed {
+      transform: translateX(100%);
+    }
+  </style>
+</head>
+<body class="flex">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-[#15294b] min-h-screen p-6 flex flex-col justify-between fixed right-0 top-0 h-full z-40 lg:static lg:translate-x-0">
+    <div>
+      <h2 class="text-3xl font-bold mb-8 text-white flex items-center gap-3">
+        <i class="fas fa-root-floating-point text-3xl"></i>
+        مستر Fares Mohamed
+      </h2>
+      <nav class="flex flex-col gap-3">
+        <button id="nav-dashboard" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الرئيسية</button>
+        <button id="nav-first" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الأول الإعدادي</button>
+        <button id="nav-second" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الثاني الإعدادي</button>
+        <button id="nav-third" class="sidebar-item px-4 py-3 text-white text-lg text-right focus:outline-none">الصف الثالث الإعدادي</button>
+      </nav>
+    </div>
+
+    <button id="admin-login" class="bg-white text-gray-900 font-bold rounded-full py-2 px-6 hover:bg-gray-200 transition w-full">
+      🔐 Admin
+    </button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8 overflow-auto w-full lg:ml-64">
+
+    <!-- Top bar with hamburger -->
+    <div class="flex justify-between items-center mb-6 lg:hidden">
+      <h1 class="text-2xl font-bold">ENG Fares Academy</h1>
+      <button id="menu-toggle" class="text-white text-3xl focus:outline-none">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page active max-w-6xl mx-auto">
+      <header class="text-center mb-12">
+        <h1 class="text-5xl font-bold mb-3">بوابة تعليمية لمادة الرياضيات</h1>
+        <p class="text-xl text-white/90 max-w-3xl mx-auto">
+          لجميع الصفوف الإعدادية. اختر الصف للبدء!
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="grade-card p-8 text-center" data-grade="first-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الأول الإعدادي</h3>
+        </div>
+        <div class="grade-card p-8 text-center" data-grade="second-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الثاني الإعدادي</h3>
+        </div>
+        <div class="grade-card p-8 text-center" data-grade="third-prep">
+          <h3 class="text-2xl font-semibold mb-2">الصف الثالث الإعدادي</h3>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menu-toggle');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('closed');
+    });
+
+    // تخلي السايد بار مقفول افتراضيا في الموبايل
+    if (window.innerWidth < 1024) {
+      sidebar.classList.add('closed');
+    }
+  </script>
+</body>
+</html>
